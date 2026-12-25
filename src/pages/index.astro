@@ -1,498 +1,149 @@
 ---
+import rositaHappy from '../assets/rosita_waiting.webp';
+import rosita from '../assets/rosita_home.webp';
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
+import { contact, whatsappLink } from '../lib/contact';
+import type { IconName } from '../lib/icons';
+import { cleaningTypes, extras } from '../lib/services';
+
+const reasons: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'check', title: 'Profissionais verificados', text: 'Processo seletivo e checagem de antecedentes.' },
+  { icon: 'clock', title: 'Agendamento rápido', text: 'Uma conversa no WhatsApp e o horário fica marcado.' },
+  { icon: 'shield', title: 'Garantia de qualidade', text: 'Não ficou bom? Reagendamos sem custo adicional.' },
+  { icon: 'card', title: 'Pagamento seguro', text: 'Cartão de crédito, Pix ou dinheiro.' },
+];
+const steps = [
+  { title: 'Escolha o serviço', text: 'Tipo de faxina, dia e horário, direto no WhatsApp.' },
+  { title: 'Receba a profissional', text: 'Encontramos quem está disponível na sua região.' },
+  { title: 'Aproveite a casa', text: 'Relaxe enquanto cuidamos da limpeza.' },
+];
 ---
 
-<Base>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="logo">
-            <div class="logo-icon">
-                <i class="fas fa-broom"></i>
-            </div>
-            <span class="logo-text">Rose Faxina</span>
+<Base
+  title="Rose Faxina: faxina e limpeza em Mineiros (GO)"
+  description="Faxina leve, padrão, pesada, profunda e pós-obra em Mineiros (GO). Profissionais verificados. Peça seu orçamento e agende pelo WhatsApp."
+>
+  <section class="hero" id="home">
+    <i class="blob a"></i><i class="blob b"></i>
+    <div class="wrap">
+      <div class="art">
+        <div class="halo"></div>
+        <i class="ring"></i><i class="ring"></i>
+        <img
+          src={rosita.src}
+          width={rosita.width}
+          height={rosita.height}
+          fetchpriority="high"
+          alt="Rosita, mascote da Rose Faxina, acenando com uma vassoura"
+        />
+        <span class="say">Oi, eu sou a Rosita!</span>
+      </div>
+      <div class="copy">
+        <span class="eyebrow">Faxina em Mineiros · GO</span>
+        <h1>Sua casa <em>brilhando</em> em poucos cliques</h1>
+        <p class="lead">Escolha o tipo de faxina, conte como é a sua casa e combine tudo com a Rose pelo WhatsApp.</p>
+        <div class="actions">
+          <a class="btn primary" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="wa" />Agendar agora</a>
+          <a class="btn ghost" href="#servicos">Ver serviços</a>
         </div>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="#como-funciona">Como Funciona</a></li>
-            <li><a href="#contato">Contato</a></li>
-        </ul>
-        <div class="nav-actions">
-            <a href="https://wa.me/5564999601220" target="_blank" class="cta-button nav-cta"
-                aria-label="Agendar pelo WhatsApp">
-                <i class="fab fa-whatsapp"></i> <span class="cta-label">Agendar Agora</span>
-            </a>
-            <button type="button" class="mobile-menu" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false"
-                aria-controls="nav-links">
-                <i class="fas fa-bars"></i>
-            </button>
+        <div class="chips">
+          <span class="chip"><Icon name="shield" />Profissionais verificados</span>
+          <span class="chip"><Icon name="clock" />Seg a sáb, 7h às 20h</span>
         </div>
-    </nav>
+      </div>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <i class="fas fa-star"></i> Profissionais Verificados
-            </div>
-            <h1>Sua Casa <span>Brilhando</span> em Poucos Cliques</h1>
-            <p>Conectamos você aos melhores profissionais de limpeza da sua região. Agende pelo app, pague com segurança
-                e aproveite seu tempo livre enquanto cuidamos da sua casa.</p>
-            <div class="hero-buttons">
-                <a href="#servicos" class="btn-secondary">Conhecer Serviços</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <div class="mascot-container">
-                <div class="floating-icons">
-                    <div class="float-icon"><i class="fas fa-sparkles"></i></div>
-                    <div class="float-icon"><i class="fas fa-home"></i></div>
-                    <div class="float-icon"><i class="fas fa-heart"></i></div>
-                    <div class="float-icon"><i class="fas fa-shield-alt"></i></div>
-                </div>
-                <div class="mascot">🌸</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="recursos">
-        <div class="section-header fade-in">
-            <h2>Por que Escolher a Rose?</h2>
-            <p>Oferecemos a melhor experiência em serviços de limpeza doméstica, com profissionais treinados e
-                tecnologia de ponta.</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card fade-in">
-                <div class="feature-icon">
-                    <i class="fas fa-user-check"></i>
-                </div>
-                <h3>Profissionais Verificados</h3>
-                <p>Todos os nossos colaboradores passam por rigoroso processo seletivo e checagem de antecedentes.</p>
-            </div>
-            <div class="feature-card fade-in">
-                <div class="feature-icon">
-                    <i class="fas fa-clock"></i>
-                </div>
-                <h3>Agendamento Rápido</h3>
-                <p>Marque sua limpeza em menos de 2 minutos pelo aplicativo, disponível 24 horas por dia.</p>
-            </div>
-            <div class="feature-card fade-in">
-                <div class="feature-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Garantia de Qualidade</h3>
-                <p>Satisfação garantida ou reagendamos seu serviço sem custo adicional.</p>
-            </div>
-            <div class="feature-card fade-in">
-                <div class="feature-icon">
-                    <i class="fas fa-credit-card"></i>
-                </div>
-                <h3>Pagamento Seguro</h3>
-                <p>Pague com cartão de crédito, PIX ou dinheiro. Totalmente seguro e prático.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="how-it-works" id="como-funciona">
-        <div class="section-header fade-in">
-            <h2>Como Funciona</h2>
-            <p>Em apenas 3 passos simples, sua casa estará impecável</p>
-        </div>
-        <div class="steps-container">
-            <div class="step fade-in">
-                <div class="step-number">1</div>
-                <h3>Escolha o Serviço</h3>
-                <p>Selecione o tipo de limpeza, data e horário que preferir diretamente pelo WhatsApp.</p>
-            </div>
-            <div class="step fade-in">
-                <div class="step-number">2</div>
-                <h3>Receba o Profissional</h3>
-                <p>Encontramos o melhor profissional disponível na sua região e enviamos para você.</p>
-            </div>
-            <div class="step fade-in">
-                <div class="step-number">3</div>
-                <h3>Aproveite sua Casa</h3>
-                <p>Relaxe enquanto cuidamos da limpeza.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="servicos">
-        <div class="section-header fade-in">
-            <h2>Nossos Serviços</h2>
-            <p>Oferecemos diversas opções de limpeza para atender suas necessidades</p>
-        </div>
-
-        <div class="services-grid">
-
-            <!-- Limpeza Básica -->
-            <div class="service-card fade-in">
-                <div class="service-image">
-                    <i class="fas fa-home"></i>
-                </div>
-                <div class="service-content">
-                    <h3>Limpeza Básica</h3>
-                    <p>1 banheiro, até 2 quartos, sala e cozinha. Limpeza geral dos cômodos, limpeza externa de
-                        armários, guarda-roupas e geladeira, banheiro e organização básica.</p>
-                    <div class="service-price">R$ 150,00 <span>/ padrão</span></div>
-
-                    <a href="https://wa.me/5564999601220" target="_blank" class="cta-button"
-                        style="width:100%;text-align:center;display:inline-block;">
-                        Agendar
-                    </a>
-                </div>
-            </div>
-
-            <!-- Limpeza Completa -->
-            <div class="service-card fade-in">
-                <div class="service-image">
-                    <i class="fas fa-broom"></i>
-                </div>
-                <div class="service-content">
-                    <h3>Limpeza Completa (2+ Banheiros)</h3>
-                    <p>Limpeza geral completa, organização da casa, limpeza de todos os banheiros e limpeza externa de
-                        móveis e eletrodomésticos.</p>
-                    <div class="service-price">R$ 180,00 <span>/ a partir</span></div>
-
-                    <a href="https://wa.me/5564999601220" target="_blank" class="cta-button"
-                        style="width:100%;text-align:center;display:inline-block;">
-                        Agendar
-                    </a>
-                </div>
-            </div>
-
-            <!-- Faxina Pesada -->
-            <div class="service-card fade-in">
-                <div class="service-image">
-                    <i class="fas fa-soap"></i>
-                </div>
-                <div class="service-content">
-                    <h3>Faxina Pesada</h3>
-                    <p>Limpeza profunda, remoção de sujeira pesada, limpeza detalhada e organização completa. Pode
-                        incluir lavagem de janelas conforme combinado.</p>
-                    <div class="service-price">A partir de R$ 250,00</div>
-
-                    <a href="https://wa.me/5564999601220" target="_blank" class="cta-button"
-                        style="width:100%;text-align:center;display:inline-block;">
-                        Agendar
-                    </a>
-                </div>
-            </div>
-
-            <!-- Lavagem e Passar Roupas -->
-            <div class="service-card fade-in">
-                <div class="service-image">
-                    <i class="fas fa-tshirt"></i>
-                </div>
-                <div class="service-content">
-                    <h3>Lavagem e/ou Passar Roupas</h3>
-                    <p>Serviço à parte. Inclui lavar e/ou passar roupas. Valor depende da quantidade e é combinado
-                        previamente.</p>
-                    <div class="service-price">Preço a combinar</div>
-
-                    <a href="https://wa.me/5564999601220" target="_blank" class="cta-button"
-                        style="width:100%;text-align:center;display:inline-block;">
-                        Agendar
-                    </a>
-                </div>
-            </div>
-
-            <!-- Serviços Extras -->
-            <div class="service-card fade-in">
-                <div class="service-image">
-                    <i class="fas fa-plus-circle"></i>
-                </div>
-                <div class="service-content">
-                    <h3>Serviços Extras</h3>
-                    <p>Limpeza interna de armários, guarda-roupas, geladeira, lavagem de janelas, lavar ou passar roupas
-                        e outros serviços fora do padrão.</p>
-                    <div class="service-price">Preço a combinar</div>
-
-                    <a href="https://wa.me/5564999601220" target="_blank" class="cta-button"
-                        style="width:100%;text-align:center;display:inline-block;">
-                        Agendar
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contato">
-        <div class="section-header fade-in">
-            <h2>Fale Conosco</h2>
-            <p>Entre em contato para dúvidas, sugestões ou parcerias</p>
-        </div>
-        <div class="contact-container fade-in">
-            <div class="contact-info">
-                <h2>Vamos Conversar</h2>
-                <p>Estamos aqui para ajudar você a manter sua casa sempre limpa e organizada. Entre em contato pelos
-                    nossos canais de atendimento.</p>
-                <div class="contact-methods">
-                    <div class="contact-method">
-                        <div class="contact-icon">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
-                        <div>
-                            <h4>WhatsApp</h4>
-                            <p><a href="https://wa.me/5564999601220" target="_blank">(64) 99960-1220</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-method">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h4>E-mail</h4>
-                            <p><a href="mailto:rose.faxina.contato@gmail.com">rose.faxina.contato@gmail.com</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-method">
-                        <div class="contact-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <div>
-                            <h4>Horário de Atendimento</h4>
-                            <p>Segunda a Sábado: 7h às 20h</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="contact-form">
-                <form id="contact-form" action="https://formsubmit.co/ajax/rose.faxina.contato@gmail.com"
-                    method="POST" novalidate>
-                    <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off"
-                        aria-hidden="true">
-                    <input type="hidden" name="_subject" value="Novo contato — Site Rose Faxina">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_replyto" value="email">
-                    <div class="form-group">
-                        <label for="name">Nome Completo</label>
-                        <input type="text" id="name" name="name" required placeholder="Digite seu nome"
-                            autocomplete="name">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" required placeholder="seu@email.com"
-                            autocomplete="email">
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Telefone</label>
-                        <input type="tel" id="phone" name="phone" placeholder="(64) 99999-9999"
-                            autocomplete="tel">
-                    </div>
-                    <div class="form-group">
-                        <label for="service">Tipo de Serviço</label>
-                        <select id="service" name="service">
-                            <option value="">Selecione um serviço</option>
-                            <option value="Limpeza Padrão">Limpeza Padrão</option>
-                            <option value="Limpeza Pesada">Limpeza Pesada</option>
-                            <option value="Pós-Obra">Pós-Obra</option>
-                            <option value="Outro">Outro</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Mensagem <span class="form-optional">(opcional)</span></label>
-                        <textarea id="message" name="message" placeholder="Como podemos ajudar?"></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn" id="contact-submit">Enviar Mensagem</button>
-                    <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Rose Limpeza</h3>
-                <p>Conectando você aos melhores profissionais de limpeza da sua região. Tecnologia, praticidade e
-                    qualidade em um só lugar.</p>
-                <div class="social-links">
-                    <a href="https://www.instagram.com/rosefaxina.servicos/"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/profile.php?id=61582200557232"><i
-                            class="fab fa-facebook-f"></i></a>
-                    <a href="https://wa.me/5564999601220" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h4>Links Rápidos</h4>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#servicos">Serviços</a></li>
-                    <li><a href="#como-funciona">Como Funciona</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Serviços</h4>
-                <ul class="footer-links">
-                    <li><a href="#">Limpeza Padrão</a></li>
-                    <li><a href="#">Limpeza Pesada</a></li>
-                    <li><a href="#">Pós-Obra</a></li>
-                    <li><a href="#">Limpeza Empresarial</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Contato</h4>
-                <ul class="footer-links">
-                    <li><i class="fab fa-whatsapp" style="margin-right: 8px;"></i> (64) 99960-1220</li>
-                    <li><i class="fas fa-envelope" style="margin-right: 8px;"></i> rose.faxina.contato@gmail.com</li>
-                    <li><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> Mineiros GO</li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Rose Limpeza. Todos os direitos reservados. Desenvolvido com <i class="fas fa-heart"
-                    style="color: var(--primary-pink);"></i></p>
-        </div>
-    </footer>
-
-    <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/5564999601220" target="_blank" class="whatsapp-float" title="Fale conosco no WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <script is:inline>
-        // Navbar scroll effect
-        window.addEventListener('scroll', function () {
-            const navbar = document.getElementById('navbar');
-            const isMobile = window.matchMedia('(max-width: 768px)').matches;
-            if (window.scrollY > 50) {
-                navbar.style.boxShadow = '0 2px 30px rgba(232, 180, 203, 0.3)';
-                if (!isMobile) {
-                    navbar.style.paddingTop = '15px';
-                    navbar.style.paddingBottom = '15px';
-                }
-            } else {
-                navbar.style.boxShadow = '0 2px 20px rgba(232, 180, 203, 0.2)';
-                if (!isMobile) {
-                    navbar.style.paddingTop = '';
-                    navbar.style.paddingBottom = '';
-                }
-            }
-        });
-
-        // Smooth scroll + fechar menu mobile ao navegar
-        const navLinks = document.getElementById('nav-links');
-        const mobileMenuBtn = document.getElementById('mobile-menu');
-
-        function closeMobileMenu() {
-            navLinks.classList.remove('open');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+  <section class="why" id="recursos">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Tranquilidade</span><h2>Por que escolher a Rose?</h2></div>
+      <div class="grid">
+        {
+          reasons.map((r) => (
+            <article class="card">
+              <span class="ico"><Icon name={r.icon} /></span>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </article>
+          ))
         }
+      </div>
+    </div>
+  </section>
 
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    closeMobileMenu();
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+  <section id="como-funciona">
+    <i class="blob c"></i>
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">3 passos</span><h2>Como funciona</h2></div>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
 
-        // Fade in animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
+  <section id="servicos">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Serviços</span>
+        <h2>Que faxina sua casa precisa?</h2>
+        <p>O preço depende dos cômodos e do estado da casa. Peça o orçamento do seu jeito.</p>
+      </div>
+      <div class="grid services-grid">
+        {
+          cleaningTypes.map((t) => (
+            <a
+              class="card svc"
+              href={whatsappLink(`Olá! Quero um orçamento de faxina ${t.name.toLowerCase()}.`)}
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ico"><Icon name={t.icon} /></span>
+              <h3>{t.name}</h3>
+              <p>{t.hint}</p>
+              <span class="go"><span>Pedir orçamento</span><Icon name="arrow" /></span>
+            </a>
+          ))
+        }
+        <div class="card help">
+          <h3>Não sabe qual escolher?</h3>
+          <p class="note">Conte como está a casa que a gente indica.</p>
+          <a
+            class="btn ghost small"
+            href={whatsappLink('Olá! Preciso de ajuda para escolher o tipo de faxina.')}
+            target="_blank"
+            rel="noopener"><Icon name="wa" />Perguntar</a
+          >
+        </div>
+      </div>
+      <div class="extras">
+        <h3>Extras</h3>
+        <div class="chips">{extras.map((e) => <span class="chip">{e}</span>)}</div>
+        <p class="note">
+          Tem pets ou sujeira extrema? Avise no pedido, isso muda o valor. Armários, geladeira e outros serviços fora do
+          padrão são combinados à parte.
+        </p>
+      </div>
+    </div>
+  </section>
 
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Contact form — envia para rose.faxina.contato@gmail.com via FormSubmit
-        (function () {
-            const form = document.getElementById('contact-form');
-            const submitBtn = document.getElementById('contact-submit');
-            const feedback = document.getElementById('form-feedback');
-
-            function showFeedback(message, type) {
-                feedback.textContent = message;
-                feedback.className = 'form-feedback visible ' + type;
-            }
-
-            function clearFeedback() {
-                feedback.textContent = '';
-                feedback.className = 'form-feedback';
-            }
-
-            form.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                clearFeedback();
-
-                if (!form.checkValidity()) {
-                    form.reportValidity();
-                    return;
-                }
-
-                const defaultLabel = submitBtn.textContent;
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Enviando...';
-
-                try {
-                    const response = await fetch(form.action, {
-                        method: 'POST',
-                        body: new FormData(form),
-                        headers: { Accept: 'application/json' }
-                    });
-
-                    const data = await response.json().catch(function () { return {}; });
-
-                    if (response.ok) {
-                        showFeedback(
-                            'Mensagem enviada com sucesso! Entraremos em contato em breve.',
-                            'success'
-                        );
-                        form.reset();
-                    } else {
-                        showFeedback(
-                            data.message || 'Não foi possível enviar. Tente novamente ou fale conosco pelo WhatsApp.',
-                            'error'
-                        );
-                    }
-                } catch (err) {
-                    showFeedback(
-                        'Erro de conexão. Verifique sua internet ou entre em contato pelo WhatsApp.',
-                        'error'
-                    );
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = defaultLabel;
-                }
-            });
-        })();
-
-        // Mobile menu toggle
-        mobileMenuBtn.addEventListener('click', function () {
-            const isOpen = navLinks.classList.toggle('open');
-            mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            mobileMenuBtn.querySelector('i').className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-        });
-
-        window.addEventListener('resize', function () {
-            if (window.matchMedia('(min-width: 769px)').matches) {
-                closeMobileMenu();
-            }
-        });
-    </script>
+  <section id="contato">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="talk">
+          <h2>Vamos conversar?</h2>
+          <p>Dúvidas, sugestões ou parcerias: chama a gente.</p>
+          <a class="btn" href={whatsappLink('Olá! Vim pelo site da Rose Faxina.')} target="_blank" rel="noopener">
+            <Icon name="wa" />{contact.phoneLabel}
+          </a>
+        </div>
+        <ul class="info">
+          <li><Icon name="mail" /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><Icon name="clock" />{contact.hours}</li>
+          <li><Icon name="pin" />{contact.city}</li>
+        </ul>
+        <img src={rositaHappy.src} width={rositaHappy.width} height={rositaHappy.height} loading="lazy" alt="" />
+      </div>
+    </div>
+  </section>
 </Base>

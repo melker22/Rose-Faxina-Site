@@ -2,6 +2,7 @@
 # Edit it there, not in cPanel: every deploy overwrites this file.
 
 Options -Indexes
+ErrorDocument 404 /404.html
 
 # HTTPS and no www. Limited to these two hosts so that subdomain folders
 # inside public_html are not affected. .well-known stays reachable over HTTP
@@ -32,12 +33,11 @@ Options -Indexes
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   # Browsers ignore HSTS over plain HTTP. Raise max-age once HTTPS is proven.
   Header always set Strict-Transport-Security "max-age=2592000"
-  # Directives that do not restrict scripts or styles. A full policy comes with
-  # the redesign, once inline code and third-party CDNs are gone.
-  Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+  # Everything is served from this domain; no inline script or style.
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
 
   # Pages are revalidated on every visit.
-  <FilesMatch "\.html$">
+  <FilesMatch "(\.html|^theme\.js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <FilesMatch "\.(png|jpg|jpeg|webp|avif|svg|ico)$">

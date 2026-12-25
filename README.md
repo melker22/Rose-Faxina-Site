@@ -20,12 +20,15 @@ npm run preview   # serve dist/
 
 | Caminho | O que é |
 |---|---|
-| `src/pages/index.astro` | A página |
-| `src/layouts/Base.astro` | `<head>` e fontes |
-| `src/styles/site.css` | Estilos |
-| `public/` | Copiado como está: `favicon.png`, `.htaccess` |
+| `src/pages/` | Início, privacidade e 404 |
+| `src/layouts/Base.astro` | `<head>`, SEO e a moldura das páginas |
+| `src/components/`, `src/lib/` | Peças da página; contatos, serviços e ícones |
+| `src/styles/site.css` | Estilos e tokens dos temas claro ("Algodão") e escuro ("Noite Rosa") |
+| `public/` | Copiado como está: `.htaccess`, `theme.js`, favicon, imagem de compartilhamento, sitemap |
 | `scripts/check-remote-htaccess.sh` | Trava do deploy (ver abaixo) |
 | `docs/` | Plano (`PLANO_SITE.md`) e diário (`AI_HANDOFF.md`) |
+
+A política de segurança (CSP, em `public/.htaccess`) só aceita arquivos do próprio domínio: nada de `<script>` ou `style=""` dentro do HTML.
 
 ## Publicação
 

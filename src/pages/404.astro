@@ -1,0 +1,15 @@
+---
+import rosita from '../assets/rosita_home.webp';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Página não encontrada | Rose Faxina" description="Esta página não existe." noindex>
+  <section>
+    <div class="wrap lost">
+      <img src={rosita.src} width={rosita.width} height={rosita.height} alt="" />
+      <h1>Página não encontrada</h1>
+      <p>O endereço mudou ou não existe.</p>
+      <a class="btn primary" href="/">Ir para o início</a>
+    </div>
+  </section>
+</Base>

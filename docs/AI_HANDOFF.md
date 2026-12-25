@@ -2,6 +2,34 @@
 
 Entrada mais nova no topo.
 
+## 2026-12-25 (2) — Onda 1 implementada (não publicada) + servidor conferido
+
+**Branch:** `feat/onda1-design`, em cima de `feat/onda0-base` (locais, sem push). O usuário decidiu não publicar ainda.
+
+### Decisões do usuário
+Mockups aprovados; serviços na versão A (5 tipos do app, sem preço fixo); privacidade com `rose.faxina.contato@gmail.com`.
+
+### Onda 1 — feito
+- Início, `/privacidade/` e 404, claro e escuro. O tema segue o aparelho até a pessoa escolher; a escolha fica no navegador.
+- Formulário de e-mail (formsubmit.co), Font Awesome e Google Fonts removidos. Tudo sai do próprio domínio, com CSP sem código inline.
+- WhatsApp com mensagem pronta por tipo de faxina. SEO: descrição, Open Graph (`public/og.png`), `LocalBusiness`, sitemap, robots.
+- Diferenças do mockup: rosa do botão e verde do WhatsApp um pouco mais escuros (contraste), cabeçalho fixo ao rolar.
+
+### Verificado
+Build servido por Apache local com o `.htaccess` real, Chrome headless: 3 páginas × 2 temas × 320/390/768/1366 px, sem erro de console ou CSP, sem rolagem lateral, imagens na proporção certa; axe sem violações (390 e 1366); tema, menu e âncoras funcionando. Não testado em celular de verdade nem no Safari.
+
+### Servidor HostGator (só leitura)
+- SSH: usuário `rosefa47`, chave em `~/.ssh/rosefaxina_hostgator` (com senha; no Bitwarden). O terminal está desativado na conta; **SFTP funciona**.
+- `public_html` tem `index.html`, `favicon.png`, o estado do deploy, `cgi-bin`, `.well-known` e um `.htaccess` só com comentários do cPanel.
+- A trava do deploy agora só para se houver uma regra (não comentário) que se perderia. Testada com o arquivo real.
+- Decisão: publicar com a conta FTP `deploy` por FTPS. Ela só vê o `public_html`; a chave SSH abre a conta inteira, então não vai para o GitHub.
+- Ainda não verificado: o login FTPS da conta `deploy` (a senha só existe no GitHub). Ele acontece na trava, antes de qualquer envio.
+
+### Próximo
+Publicar quando o usuário pedir. Antes da Onda 2, decidir o preço (ver "Achados" abaixo).
+
+Notion: skipped (MCP sem autenticação).
+
 ## 2026-12-25 — Onda 0 pronta (não publicada) + mockups da Onda 1 (aguardando aprovação)
 
 **Branch:** `feat/onda0-base` (local, sem push). A `main` e o site no ar não mudaram.
