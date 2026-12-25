@@ -21,10 +21,12 @@ function applyTheme(dark: boolean): void {
 }
 
 applyTheme(root.dataset.theme === 'dark');
+let chosen = savedTheme() !== null;
 
 themeButton.addEventListener('click', () => {
   const dark = root.dataset.theme !== 'dark';
   applyTheme(dark);
+  chosen = true;
   try {
     localStorage.setItem('theme', dark ? 'dark' : 'light');
   } catch {
@@ -34,7 +36,7 @@ themeButton.addEventListener('click', () => {
 
 // Without an explicit choice, keep following the device.
 systemDark.addEventListener('change', (e) => {
-  if (!savedTheme()) applyTheme(e.matches);
+  if (!chosen) applyTheme(e.matches);
 });
 
 function setMenu(open: boolean): void {

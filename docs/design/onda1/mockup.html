@@ -248,7 +248,7 @@ footer a{text-decoration:none;font-weight:600}
       <nav class="top" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#contato">Contato</a></nav>
       <button class="iconbtn" id="theme" aria-label="Trocar tema"><svg class="i moon"><use href="#moon"/></svg><svg class="i sun"><use href="#sun"/></svg></button>
       <a class="btn primary small header-cta" href="#"><svg class="i"><use href="#wa"/></svg>Agendar</a>
-      <button class="iconbtn menubtn" id="menu" aria-label="Abrir menu"><svg class="i"><use href="#menu"/></svg></button>
+      <button class="iconbtn menubtn" id="menu-btn" aria-label="Abrir menu"><svg class="i"><use href="#menu"/></svg></button>
     </div>
     <div class="sheet">
       <a href="#servicos">Serviços<svg class="i"><use href="#arrow"/></svg></a>
@@ -358,7 +358,7 @@ footer a{text-decoration:none;font-weight:600}
 <main class="p-privacidade">
   <section>
     <div class="wrap legal">
-      <a class="back" href="#" id="back"><svg class="i"><use href="#back"/></svg>Voltar ao início</a>
+      <a class="back" href="#" id="back-link"><svg class="i"><use href="#back"/></svg>Voltar ao início</a>
       <div class="head" style="margin-bottom:8px"><span class="eyebrow">LGPD</span><h2>Privacidade</h2><p>O site não tem formulário nem cadastro. O contato é feito pelo WhatsApp.</p></div>
       <article class="card"><h3>O que o site coleta</h3><p>Nada é preenchido aqui. Ao tocar num botão de WhatsApp, você fala direto com a gente, e a conversa segue também as regras do WhatsApp.</p></article>
       <article class="card"><h3>Registros do servidor</h3><p>A hospedagem registra endereço IP, data e página acessada, para segurança e funcionamento.</p></article>
@@ -392,9 +392,10 @@ footer a{text-decoration:none;font-weight:600}
   const theme = () => flip(root, 'theme', 'dark', 'light');
   const page = () => { flip(body, 'page', 'home', 'privacidade'); scrollTo(0, 0); };
   on('theme', theme); on('m-theme', theme);
-  on('menu', () => body.classList.toggle('menu-open'));
+  on('menu-btn', () => body.classList.toggle('menu-open'));
   on('m-precos', () => { flip(body, 'precos', 'comodos', 'atuais'); body.dataset.page = 'home'; document.getElementById('servicos').scrollIntoView(); });
-  on('m-page', page); on('priv', page); on('back', page);
+  on('m-page', page); on('priv', page); on('back-link', page);
+  document.querySelectorAll('a.brand, a[href="#servicos"], a[href="#como-funciona"], a[href="#contato"]').forEach(a => a.addEventListener('click', () => body.dataset.page = 'home'));
   document.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => body.classList.remove('menu-open')));
 </script>
 </body>

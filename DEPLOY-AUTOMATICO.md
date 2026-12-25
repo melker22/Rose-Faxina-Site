@@ -23,7 +23,7 @@ O antigo `FTP_SERVER` não é mais usado. O servidor está no workflow (`br1070.
 
 O arquivo do site é `public/.htaccess`: força HTTPS e o domínio sem `www`, esconde a lista de arquivos do deploy e define cabeçalhos de segurança e cache. **Cada deploy sobrescreve o do servidor**, então não edite pelo cPanel.
 
-Antes de enviar, `scripts/check-remote-htaccess.sh` lê o `.htaccess` do servidor. Se houver ali uma regra que não está no repositório (o cPanel escreve algumas, por exemplo ao trocar a versão do PHP), o deploy para sem mudar nada. Nesse caso, baixe o arquivo no Gerenciador de Arquivos (ative "Mostrar arquivos ocultos") e junte as regras em `public/.htaccess`. Comentários não contam.
+Antes de enviar, `scripts/check-remote-htaccess.sh` lê o `.htaccess` do servidor. Se houver ali uma regra de fora do repositório (o cPanel escreve algumas, por exemplo ao trocar a versão do PHP), o deploy para sem mudar nada. Nesse caso, baixe o arquivo no Gerenciador de Arquivos (ative "Mostrar arquivos ocultos") e copie as regras, sem mudar, para depois da linha `# END rosefaxina-site` em `public/.htaccess`. Comentários não contam. Os casos estão em `scripts/check-remote-htaccess.test.sh`.
 
 Em 2026-12-25 o arquivo do servidor tinha só comentários do cPanel.
 
