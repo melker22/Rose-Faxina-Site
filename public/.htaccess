@@ -1,0 +1,54 @@
+# rosefaxina-site: managed by the repository (public/.htaccess).
+# Edit it there, not in cPanel: every deploy overwrites this file.
+
+Options -Indexes
+
+# HTTPS and no www. Limited to these two hosts so that subdomain folders
+# inside public_html are not affected. .well-known stays reachable over HTTP
+# for certificate validation.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\.rosefaxina\.com$ [NC]
+  RewriteRule ^ https://rosefaxina.com%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^rosefaxina\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://rosefaxina.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# The deploy action keeps its file list here; it must not be public.
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Browsers ignore HSTS over plain HTTP. Raise max-age once HTTPS is proven.
+  Header always set Strict-Transport-Security "max-age=2592000"
+  # Directives that do not restrict scripts or styles. A full policy comes with
+  # the redesign, once inline code and third-party CDNs are gone.
+  Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+
+  # Pages are revalidated on every visit.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp|avif|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # Files under /_astro/ carry a content hash in the name.
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml
+</IfModule>

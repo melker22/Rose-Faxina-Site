@@ -2,19 +2,6 @@
 
 O formulário **não depende** da HostGator nem do GitHub para enviar e-mail: ele chama o serviço **FormSubmit** pela internet. Qualquer hospedagem que sirva `index.html` por HTTP/HTTPS serve para testar.
 
-## Por que o GitHub Pages “não funciona”
-
-A URL https://melker22.github.io/Rose-Faxina-Site/ estava retornando **404** porque o GitHub Pages **não estava publicado** no repositório (não havia deploy ativo).
-
-Foi adicionado o workflow `.github/workflows/deploy-pages.yml`. Depois do push:
-
-1. Abra o repositório no GitHub → **Settings** → **Pages**
-2. Em **Build and deployment**, em **Source**, escolha **GitHub Actions** (não “Deploy from a branch” se o workflow já existir)
-3. Vá em **Actions** e confira se o workflow “Deploy GitHub Pages” concluiu com sucesso
-4. Aguarde alguns minutos e acesse de novo a URL do Pages
-
----
-
 ## Passo obrigatório: ativar o FormSubmit (uma vez)
 
 Na primeira utilização (ou após mudar de domínio), o FormSubmit responde:
@@ -40,12 +27,12 @@ No PowerShell, na pasta do projeto:
 
 ```powershell
 cd C:\Workspace\Rose-Faxina-Site
-python -m http.server 8080
+npm run dev
 ```
 
 No navegador:
 
-1. Acesse http://localhost:8080/
+1. Acesse http://localhost:4321/
 2. Role até **Fale Conosco**
 3. Preencha nome, e-mail e envie
 4. Deve aparecer a mensagem verde de sucesso e o e-mail em **rose.faxina.contato@gmail.com**
@@ -57,23 +44,12 @@ Para parar o servidor: `Ctrl+C` no terminal.
 ## Opção 2 — Testar na HostGator (igual produção)
 
 1. No **cPanel** → Gerenciador de arquivos → `public_html`
-2. Envie **index.html** e **favicon.png**
+2. Publique pelo workflow (veja `DEPLOY-AUTOMATICO.md`)
 3. Ative **SSL** (Let’s Encrypt) no domínio
 4. Acesse `https://seudominio.com.br`
 5. Com o FormSubmit **já ativado** (passo acima), envie um teste pelo formulário
 
 Não é necessário criar banco de dados, PHP ou e-mail SMTP na HostGator para este formulário.
-
----
-
-## Opção 3 — Outros hosts gratuitos (só para teste)
-
-Se ainda não subiu na HostGator, pode subir os mesmos dois arquivos em:
-
-- [Netlify Drop](https://app.netlify.com/drop) (arrastar a pasta)
-- [Cloudflare Pages](https://pages.cloudflare.com/) (conectar o GitHub)
-
-O teste do formulário é o mesmo: ativar o e-mail no FormSubmit → abrir o site por HTTPS → enviar o formulário.
 
 ---
 
