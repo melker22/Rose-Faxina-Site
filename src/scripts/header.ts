@@ -34,9 +34,11 @@ themeButton.addEventListener('click', () => {
   }
 });
 
-// Without an explicit choice, keep following the device.
+// Without an explicit choice, here or in another tab, keep following the device.
 systemDark.addEventListener('change', (e) => {
-  if (!chosen) applyTheme(e.matches);
+  if (chosen) return;
+  const saved = savedTheme();
+  applyTheme(saved ? saved === 'dark' : e.matches);
 });
 
 function setMenu(open: boolean): void {

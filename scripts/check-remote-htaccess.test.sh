@@ -6,14 +6,14 @@ here=$(cd "$(dirname "$0")" && pwd)
 ours="$here/../public/.htaccess"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-failed=0
 
-# expect <pass|stop> <name>: the server file comes from stdin
+# expect <pass|stop> <name>: the server file comes from stdin.
+# It runs in a pipe (a subshell), so a failure is recorded in a file, not a variable.
 expect() {
   cat > "$tmp/server"
   local got=pass
   "$here/check-remote-htaccess.sh" --compare "$tmp/server" > /dev/null || got=stop
-  if [ "$got" = "$1" ]; then echo "ok   $2"; else echo "FAIL $2: expected $1, got $got"; failed=1; fi
+  if [ "$got" = "$1" ]; then echo "ok   $2"; else echo "FAIL $2: expected $1, got $got"; touch "$tmp/failed"; fi
 }
 
 printf '# php -- BEGIN cPanel-generated handler, do not edit\n# php -- END cPanel-generated handler, do not edit\n' |
@@ -25,4 +25,4 @@ sed '/^# BEGIN rosefaxina-site/a Header set X-Old-Rule 1' "$ours" | expect pass 
 echo 'Require all denied' | expect stop "same text as one of ours, but site-wide"
 { sed '/^# END rosefaxina-site/d' "$ours"; echo 'Redirect 301 /a /b'; } | expect stop "section without its end"
 
-exit "$failed"
+[ ! -e "$tmp/failed" ]
