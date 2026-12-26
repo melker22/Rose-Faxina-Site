@@ -1,0 +1,35 @@
+---
+import { whatsappLink } from '../lib/contact';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+
+const links = [
+  { href: '/#servicos', label: 'Serviços' },
+  { href: '/#como-funciona', label: 'Como funciona' },
+  { href: '/#contato', label: 'Contato' },
+];
+---
+
+<header>
+  <div class="wrap bar">
+    <Brand />
+    <nav class="top" aria-label="Principal">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <button type="button" class="iconbtn" id="theme" aria-label="Modo escuro" aria-pressed="false">
+      <Icon name="moon" class="moon" /><Icon name="sun" class="sun" />
+    </button>
+    <a class="btn primary small header-cta" href={whatsappLink()} target="_blank" rel="noopener">
+      <Icon name="wa" />Agendar
+    </a>
+    <button type="button" class="iconbtn menubtn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+      <Icon name="menu" />
+    </button>
+  </div>
+  <nav class="sheet" id="sheet" aria-label="Menu" hidden>
+    {links.map((l) => <a href={l.href}>{l.label}<Icon name="arrow" /></a>)}
+    <a class="btn primary" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="wa" />Agendar pelo WhatsApp</a>
+  </nav>
+</header>
+
+<script src="../scripts/header.ts"></script>

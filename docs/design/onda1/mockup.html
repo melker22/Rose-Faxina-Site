@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rose Faxina — mockup da Onda 1</title>
+<style>
+@font-face{font-family:Outfit;font-weight:600;src:url(assets/outfit_semibold.ttf)}
+@font-face{font-family:Outfit;font-weight:700 800;src:url(assets/outfit_bold.ttf)}
+@font-face{font-family:Figtree;font-weight:400;src:url(assets/figtree_regular.ttf)}
+@font-face{font-family:Figtree;font-weight:500;src:url(assets/figtree_medium.ttf)}
+@font-face{font-family:Figtree;font-weight:600 700;src:url(assets/figtree_semibold.ttf)}
+
+/* ---------- tokens: v6 "Algodão" ---------- */
+:root{
+  --bg:linear-gradient(180deg,#FFF7FB 0%,#FBE2EE 100%);
+  --bg-solid:#FFF7FB;
+  --surface:#FFFFFF; --surface-tint:#FFEFF6; --border:#F7E6EE;
+  --ink:#26121C; --body:#3A2530; --muted:#775B67;
+  --primary:#B93369; --accent:#C93E76;
+  --cta:linear-gradient(120deg,#E4558C,#B93369,#E4558C); --cta-ink:#fff;
+  --cta-shadow:0 14px 26px rgba(201,62,118,.32);
+  --card-shadow:0 14px 30px rgba(201,62,118,.11);
+  --blob:rgba(255,193,221,.50);
+  --header:rgba(255,247,251,.90);
+  --ring:rgba(201,62,118,.28);
+  --halo:radial-gradient(circle,#fff 0 55%,rgba(255,255,255,0) 72%);
+  --mascot-filter:drop-shadow(0 18px 22px rgba(201,62,118,.22));
+  color-scheme:light;
+}
+/* ---------- tokens: v6 "Noite Rosa" ---------- */
+:root[data-theme=dark]{
+  --bg:linear-gradient(175deg,#5B1338 0%,#3A0C25 45%,#25091A 100%);
+  --bg-solid:#3A0C25;
+  --surface:rgba(255,255,255,.11); --surface-tint:rgba(255,255,255,.13); --border:rgba(255,255,255,.20);
+  --ink:#FFFFFF; --body:rgba(255,232,242,.90); --muted:rgba(255,214,232,.76);
+  --primary:#FFB7D4; --accent:#FFB7D4;
+  --cta:#FFFFFF; --cta-ink:#5B1338;
+  --cta-shadow:0 0 30px rgba(255,138,186,.50);
+  --card-shadow:none;
+  --blob:rgba(255,111,168,.20);
+  --header:rgba(75,16,47,.90);
+  --ring:rgba(255,183,212,.30);
+  --halo:radial-gradient(circle,rgba(255,111,168,.55) 0,rgba(255,111,168,0) 68%);
+  --mascot-filter:drop-shadow(0 0 30px rgba(255,138,186,.65));
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 16px/1.6 Figtree,system-ui,sans-serif;color:var(--body);background:var(--bg-solid);-webkit-font-smoothing:antialiased}
+.app{background:var(--bg);position:relative;overflow:hidden;min-height:100vh}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(38px,10vw,66px);font-weight:700}
+h2{font-size:clamp(28px,6.4vw,40px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{text-wrap:pretty}
+a{color:inherit}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto;position:relative}
+section{padding:clamp(52px,8vw,96px) 0;position:relative}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--primary)}
+.head{max-width:620px;margin-bottom:32px;display:grid;gap:10px}
+.blob{position:absolute;border-radius:50%;background:var(--blob);filter:blur(2px);pointer-events:none;animation:blob 13s ease-in-out infinite alternate}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--header);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
+.brand img{width:42px;height:42px;border-radius:13px;box-shadow:var(--card-shadow)}
+.brand b{display:block;font:700 19px/1.1 Outfit,sans-serif;color:var(--ink);white-space:nowrap}
+.brand small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+nav.top{display:none;gap:28px;margin-right:12px}
+nav.top a{text-decoration:none;font-weight:600;font-size:14.5px}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--primary);display:grid;place-items:center;cursor:pointer}
+.sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
+.btn.header-cta{display:none}
+.sheet{display:none;padding:6px 0 18px}
+.sheet a{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--border);text-decoration:none;font:600 17px Outfit,sans-serif;color:var(--ink)}
+.sheet .btn{margin-top:16px;justify-content:center;border:0;color:var(--cta-ink)}
+.menu-open .sheet{display:block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:20px;border:1px solid transparent;font:600 16px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.btn.primary,.sheet a.btn{background:var(--cta);background-size:200% 100%;color:var(--cta-ink);box-shadow:var(--cta-shadow);animation:grad 6s linear infinite alternate}
+.btn.ghost{background:var(--surface);border-color:var(--border);color:var(--primary)}
+.btn.small{min-height:44px;padding:0 18px;border-radius:15px;font-size:14.5px}
+
+/* hero */
+.hero{padding-top:26px}
+.hero .wrap{display:grid;gap:12px}
+.art{position:relative;height:300px;display:grid;place-items:center}
+.halo{position:absolute;width:340px;height:340px;border-radius:50%;background:var(--halo)}
+.ring{position:absolute;width:230px;height:230px;border-radius:50%;border:2px solid var(--ring);animation:pulse 3.2s ease-out infinite}
+.ring+.ring{animation-delay:1.6s}
+.art img{position:relative;width:min(290px,76%);filter:var(--mascot-filter);animation:float 4.2s ease-in-out infinite}
+.say{position:absolute;right:0;top:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--card-shadow);padding:9px 14px;border-radius:18px 18px 18px 5px;font-weight:600;font-size:13.5px;color:var(--ink);animation:pop .6s .2s both}
+.copy{display:grid;gap:18px;text-align:center;justify-items:center}
+.copy h1 em{font-style:normal;color:var(--accent)}
+.copy .lead{font-size:17px;max-width:46ch}
+.actions{display:grid;gap:12px;width:100%;max-width:400px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:var(--surface-tint);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--primary)}
+.chip svg.i{width:16px;height:16px}
+
+/* cards */
+.grid{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--card-shadow);padding:20px}
+.ico{width:46px;height:46px;border-radius:15px;background:var(--surface-tint);color:var(--primary);display:grid;place-items:center}
+.why .card{display:grid;grid-template-columns:46px 1fr;gap:4px 14px;align-content:start}
+.why .ico{grid-row:span 2}
+.why p{font-size:14.5px;color:var(--muted);line-height:1.5}
+
+/* steps */
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:0 16px;position:relative}
+.steps li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--cta);color:var(--cta-ink);font:700 18px Outfit,sans-serif;box-shadow:var(--cta-shadow)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:-12px;border-left:2px dashed var(--ring)}
+.steps p{color:var(--muted);font-size:15px;padding-bottom:10px}
+
+/* services */
+.svc{display:grid;grid-template-columns:46px 1fr auto;gap:2px 14px;align-items:center;align-content:center;text-decoration:none}
+.svc .ico{grid-row:span 2}
+.svc p{grid-column:2;font-size:14px;color:var(--muted);line-height:1.45}
+.svc .go{grid-column:3;grid-row:1/span 2;color:var(--primary)}
+.svc .go span{display:none}
+.extras{margin-top:18px;display:grid;gap:12px}
+.extras .chips{justify-content:flex-start}
+.note{font-size:13.5px;color:var(--muted)}
+.price-card{display:grid;gap:10px;align-content:start}
+.price-card p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.price{font:700 26px Outfit,sans-serif;color:var(--ink)}
+.price small{font:500 13px Figtree,sans-serif;color:var(--muted)}
+[data-precos=atuais] .v-comodos,[data-precos=comodos] .v-atuais{display:none}
+
+/* contact */
+.cta-band{border-radius:32px;background:linear-gradient(130deg,#A52D5E,#D9518A);color:#fff;padding:30px 22px;display:grid;gap:20px;position:relative;overflow:hidden;box-shadow:var(--cta-shadow)}
+[data-theme=dark] .cta-band{background:#fff;color:#5B1338}
+.cta-band h2{color:inherit}
+.cta-band .btn{background:#fff;color:#A52D5E}
+[data-theme=dark] .cta-band .btn{background:linear-gradient(120deg,#E4558C,#B93369);color:#fff}
+.info{display:grid;gap:12px;list-style:none;font-weight:600;font-size:14.5px}
+.info li{display:flex;gap:12px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.cta-band img{display:none}
+
+footer{border-top:1px solid var(--border);padding:36px 0 104px;font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;gap:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none;font-weight:600}
+.social{display:flex;gap:10px}
+.fab{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:20px;background:#1FAF57;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(31,175,87,.4)}
+.fab svg.i{width:28px;height:28px}
+
+/* privacy */
+.legal{max-width:720px}
+.legal .card{margin-top:14px;display:grid;gap:8px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--primary);margin-bottom:22px}
+[data-page=home] .p-privacidade,[data-page=privacidade] .p-home{display:none}
+
+/* mockup-only controls */
+.mock{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;padding:8px 10px;background:#1d1d22;color:#eee;font:600 12px system-ui,sans-serif}
+.mock button{background:#34343c;color:#fff;border:0;border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}
+[data-shot] .mock{display:none}
+[data-shot] *{animation:none!important}
+[data-shot] .ring{opacity:.6}[data-shot] .ring+.ring{transform:scale(1.35);opacity:.3}
+
+@media(max-width:359px){.wrap{width:calc(100% - 28px)}.bar{gap:8px}.brand small{display:none}}
+@media(min-width:620px){
+  .actions{grid-template-columns:1fr 1fr;max-width:480px}
+  .why .grid,.services-grid,.price-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:940px){
+  nav.top{display:flex}
+  .btn.header-cta{display:inline-flex}
+  .menubtn,.sheet{display:none!important}
+  .hero{padding:56px 0 72px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+  .art{order:2;height:470px}
+  .halo{width:520px;height:520px}.ring{width:350px;height:350px}
+  .art img{width:400px}
+  .say{right:14px;top:50px;font-size:15px}
+  .copy{text-align:left;justify-items:start;gap:24px}
+  .chips{justify-content:flex-start}
+  .why .grid{grid-template-columns:repeat(4,1fr)}
+  .why .card{grid-template-columns:1fr;gap:10px;padding:24px}
+  .why .ico{grid-row:auto}
+  .steps{grid-template-columns:repeat(3,1fr);gap:28px}
+  .steps li{grid-template-columns:1fr;gap:12px;align-content:start}
+  .steps li::before{grid-row:auto}
+  .steps li:not(:last-child)::after{left:58px;right:-18px;top:21px;bottom:auto;border-left:0;border-top:2px dashed var(--ring)}
+  .services-grid,.price-grid{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:1fr;gap:10px;align-content:start;padding:24px}
+  .svc .ico{grid-row:auto}.svc p,.svc .go{grid-column:auto;grid-row:auto}
+  .svc .go{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px;margin-top:6px}
+  .svc .go span{display:inline}
+  .help{display:grid;gap:12px;align-content:center;justify-items:start;background:var(--surface-tint)!important}
+  .cta-band{grid-template-columns:1.2fr 1fr auto;align-items:center;padding:44px;gap:36px}
+  .cta-band img{display:block;width:170px}
+  footer{padding-bottom:44px}
+  footer .wrap{grid-template-columns:auto 1fr auto;align-items:center;gap:36px}
+  footer nav{justify-content:center}
+}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pulse{from{transform:scale(.62);opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes blob{to{transform:translate(14px,-18px) scale(1.09)}}
+@keyframes grad{to{background-position:100% 0}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.86)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-page="home" data-precos="comodos">
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.6-2.2-1-1 .9c-1.2-.5-2.1-1.4-2.6-2.6l.9-1-1-2.2L9 8.600z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2.500 20c.8-3.500 3.300-5.500 6.500-5.500 1.500 0 2.800.4 3.900 1.200M15 18l2.200 2.200L21.500 16"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.400 8.500-8 10-4.600-1.500-8-5-8-10V6l8-3z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="feather" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 5-13 12v4M7 16c7 1 13-4 13-12M10 13h6"/></symbol>
+  <symbol id="broom" viewBox="0 0 24 24"><path d="M20 3l-8 8M9.500 9.500l5 5M9 10l-6 6 5 5 6-6M6 17l2 2M8 15l2 2"/></symbol>
+  <symbol id="bucket" viewBox="0 0 24 24"><path d="M4 9h16l-1.800 11H5.800L4 9zM6 9a6 6 0 0 1 12 0M4 13h16"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="M3 16L16 3l5 5L8 21l-5-5zM7 12l2 2M10 9l2 2M13 6l2 2"/></symbol>
+  <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3l-6 4 3 4 2-1v11h10V10l2 1 3-4-6-4c-1 2-7 2-8 0z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-5.500 7-11a7 7 0 0 0-14 0c0 5.500 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></symbol>
+  <symbol id="face" viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3.500H14V7.500c0-1.200.5-2 2.200-2H18V2.300A22 22 0 0 0 15.200 2C12.400 2 11 3.600 11 6.500v3H8V13h3v8"/></symbol>
+</svg>
+
+<div class="mock">MOCKUP
+  <button id="m-theme">Claro / escuro</button>
+  <button id="m-precos">Preços: trocar versão</button>
+  <button id="m-page">Início / Privacidade</button>
+</div>
+
+<div class="app">
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top"><img src="assets/logo_icon.webp" alt=""><span><b>Rose Faxina</b><small>CASA LIMPA, VIDA LEVE</small></span></a>
+      <nav class="top" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#contato">Contato</a></nav>
+      <button class="iconbtn" id="theme" aria-label="Trocar tema"><svg class="i moon"><use href="#moon"/></svg><svg class="i sun"><use href="#sun"/></svg></button>
+      <a class="btn primary small header-cta" href="#"><svg class="i"><use href="#wa"/></svg>Agendar</a>
+      <button class="iconbtn menubtn" id="menu-btn" aria-label="Abrir menu"><svg class="i"><use href="#menu"/></svg></button>
+    </div>
+    <div class="sheet">
+      <a href="#servicos">Serviços<svg class="i"><use href="#arrow"/></svg></a>
+      <a href="#como-funciona">Como funciona<svg class="i"><use href="#arrow"/></svg></a>
+      <a href="#contato">Contato<svg class="i"><use href="#arrow"/></svg></a>
+      <a class="btn primary" href="#"><svg class="i"><use href="#wa"/></svg>Agendar pelo WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main class="p-home" id="top">
+  <section class="hero">
+    <i class="blob" style="width:260px;height:260px;left:-110px;top:40px"></i>
+    <i class="blob" style="width:420px;height:420px;right:-170px;top:-120px;animation-delay:-5s"></i>
+    <div class="wrap">
+      <div class="art">
+        <div class="halo"></div><i class="ring"></i><i class="ring"></i>
+        <img src="assets/rosita_home.webp" alt="Rosita, mascote da Rose Faxina, acenando com uma vassoura">
+        <span class="say">Oi, eu sou a Rosita!</span>
+      </div>
+      <div class="copy">
+        <span class="eyebrow">Faxina em Mineiros · GO</span>
+        <h1>Sua casa <em>brilhando</em> em poucos cliques</h1>
+        <p class="lead">Escolha o tipo de faxina, conte como é a sua casa e combine tudo com a Rose pelo WhatsApp.</p>
+        <div class="actions">
+          <a class="btn primary" href="#"><svg class="i"><use href="#wa"/></svg>Agendar agora</a>
+          <a class="btn ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg class="i"><use href="#shield"/></svg>Profissionais verificados</span>
+          <span class="chip"><svg class="i"><use href="#clock"/></svg>Seg a sáb, 7h às 20h</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="recursos">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Tranquilidade</span><h2>Por que escolher a Rose?</h2></div>
+      <div class="grid">
+        <article class="card"><span class="ico"><svg class="i"><use href="#check"/></svg></span><h3>Profissionais verificados</h3><p>Processo seletivo e checagem de antecedentes.</p></article>
+        <article class="card"><span class="ico"><svg class="i"><use href="#clock"/></svg></span><h3>Agendamento rápido</h3><p>Uma conversa no WhatsApp e o horário fica marcado.</p></article>
+        <article class="card"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><h3>Garantia de qualidade</h3><p>Não ficou bom? Reagendamos sem custo adicional.</p></article>
+        <article class="card"><span class="ico"><svg class="i"><use href="#card"/></svg></span><h3>Pagamento seguro</h3><p>Cartão de crédito, Pix ou dinheiro.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <i class="blob" style="width:300px;height:300px;right:-130px;top:30%"></i>
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">3 passos</span><h2>Como funciona</h2></div>
+      <ol class="steps">
+        <li><h3>Escolha o serviço</h3><p>Tipo de faxina, dia e horário, direto no WhatsApp.</p></li>
+        <li><h3>Receba a profissional</h3><p>Encontramos quem está disponível na sua região.</p></li>
+        <li><h3>Aproveite a casa</h3><p>Relaxe enquanto cuidamos da limpeza.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="v-comodos">
+        <div class="head"><span class="eyebrow">Serviços</span><h2>Que faxina sua casa precisa?</h2><p>O preço depende dos cômodos e do estado da casa. Peça o orçamento do seu jeito.</p></div>
+        <div class="grid services-grid">
+          <a class="card svc" href="#"><span class="ico"><svg class="i"><use href="#feather"/></svg></span><h3>Leve</h3><p>Pó e manutenção, casa já bem cuidada</p><span class="go"><span>Pedir orçamento</span><svg class="i"><use href="#arrow"/></svg></span></a>
+          <a class="card svc" href="#"><span class="ico"><svg class="i"><use href="#broom"/></svg></span><h3>Padrão</h3><p>Faxina do dia a dia</p><span class="go"><span>Pedir orçamento</span><svg class="i"><use href="#arrow"/></svg></span></a>
+          <a class="card svc" href="#"><span class="ico"><svg class="i"><use href="#bucket"/></svg></span><h3>Pesada</h3><p>Acúmulo, cantos e esforço extra</p><span class="go"><span>Pedir orçamento</span><svg class="i"><use href="#arrow"/></svg></span></a>
+          <a class="card svc" href="#"><span class="ico"><svg class="i"><use href="#home"/></svg></span><h3>Profunda</h3><p>Casa parada ou muito suja</p><span class="go"><span>Pedir orçamento</span><svg class="i"><use href="#arrow"/></svg></span></a>
+          <a class="card svc" href="#"><span class="ico"><svg class="i"><use href="#ruler"/></svg></span><h3>Pós-obra</h3><p>Pó de obra, tinta e entulho</p><span class="go"><span>Pedir orçamento</span><svg class="i"><use href="#arrow"/></svg></span></a>
+          <div class="card help"><h3>Não sabe qual escolher?</h3><p class="note">Conte como está a casa que a gente indica.</p><a class="btn ghost small" href="#" style="margin-top:10px"><svg class="i"><use href="#wa"/></svg>Perguntar</a></div>
+        </div>
+        <div class="extras">
+          <h3>Extras</h3>
+          <div class="chips"><span class="chip">Lavar roupa</span><span class="chip">Passar roupa</span><span class="chip">Vidros</span><span class="chip">Paredes</span><span class="chip">Louça</span></div>
+          <p class="note">Tem pets ou sujeira extrema? Avise no pedido, isso muda o valor. Armários, geladeira e outros serviços fora do padrão são combinados à parte.</p>
+        </div>
+      </div>
+      <div class="v-atuais">
+        <div class="head"><span class="eyebrow">Serviços</span><h2>Nossos serviços</h2><p>Diversas opções de limpeza para atender você.</p></div>
+        <div class="grid price-grid">
+          <article class="card price-card"><span class="ico"><svg class="i"><use href="#home"/></svg></span><h3>Limpeza básica</h3><p>1 banheiro, até 2 quartos, sala e cozinha, com organização básica.</p><div class="price">R$ 150 <small>padrão</small></div><a class="btn ghost small" href="#">Agendar</a></article>
+          <article class="card price-card"><span class="ico"><svg class="i"><use href="#broom"/></svg></span><h3>Limpeza completa</h3><p>2 ou mais banheiros, limpeza geral e organização da casa.</p><div class="price">R$ 180 <small>a partir</small></div><a class="btn ghost small" href="#">Agendar</a></article>
+          <article class="card price-card"><span class="ico"><svg class="i"><use href="#bucket"/></svg></span><h3>Faxina pesada</h3><p>Limpeza profunda e detalhada, com sujeira pesada.</p><div class="price">R$ 250 <small>a partir</small></div><a class="btn ghost small" href="#">Agendar</a></article>
+          <article class="card price-card"><span class="ico"><svg class="i"><use href="#shirt"/></svg></span><h3>Lavar e passar roupas</h3><p>Serviço à parte; o valor depende da quantidade.</p><div class="price">A combinar</div><a class="btn ghost small" href="#">Agendar</a></article>
+          <article class="card price-card"><span class="ico"><svg class="i"><use href="#plus"/></svg></span><h3>Serviços extras</h3><p>Armários, geladeira, janelas e outros fora do padrão.</p><div class="price">A combinar</div><a class="btn ghost small" href="#">Agendar</a></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="cta-band">
+        <div style="display:grid;gap:14px;justify-items:start"><h2>Vamos conversar?</h2><p>Dúvidas, sugestões ou parcerias: chama a gente.</p><a class="btn" href="#"><svg class="i"><use href="#wa"/></svg>(64) 99960-1220</a></div>
+        <ul class="info">
+          <li><svg class="i"><use href="#mail"/></svg>rose.faxina.contato@gmail.com</li>
+          <li><svg class="i"><use href="#clock"/></svg>Segunda a sábado, 7h às 20h</li>
+          <li><svg class="i"><use href="#pin"/></svg>Mineiros, GO</li>
+        </ul>
+        <img src="assets/rosita_waiting.webp" alt="">
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="p-privacidade">
+  <section>
+    <div class="wrap legal">
+      <a class="back" href="#" id="back-link"><svg class="i"><use href="#back"/></svg>Voltar ao início</a>
+      <div class="head" style="margin-bottom:8px"><span class="eyebrow">LGPD</span><h2>Privacidade</h2><p>O site não tem formulário nem cadastro. O contato é feito pelo WhatsApp.</p></div>
+      <article class="card"><h3>O que o site coleta</h3><p>Nada é preenchido aqui. Ao tocar num botão de WhatsApp, você fala direto com a gente, e a conversa segue também as regras do WhatsApp.</p></article>
+      <article class="card"><h3>Registros do servidor</h3><p>A hospedagem registra endereço IP, data e página acessada, para segurança e funcionamento.</p></article>
+      <article class="card"><h3>Tema claro ou escuro</h3><p>Sua escolha fica salva apenas no seu navegador.</p></article>
+      <article class="card"><h3>Seus direitos</h3><p>Acesso, correção, exclusão, portabilidade e revogação de consentimento.</p></article>
+      <article class="card"><h3>Fale com a gente</h3><p>Rose Faxina, Mineiros (GO): rose.faxina.contato@gmail.com</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo_icon.webp" alt=""><span><b>Rose Faxina</b><small>CASA LIMPA, VIDA LEVE</small></span></a>
+    <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#contato">Contato</a><a href="#" id="priv">Privacidade</a><span>© 2026 Rose Faxina</span></nav>
+    <div class="social"><a class="iconbtn" href="#" aria-label="Instagram"><svg class="i"><use href="#insta"/></svg></a><a class="iconbtn" href="#" aria-label="Facebook"><svg class="i"><use href="#face"/></svg></a><a class="iconbtn" href="#" aria-label="WhatsApp"><svg class="i"><use href="#wa"/></svg></a></div>
+  </div>
+</footer>
+<a class="fab" href="#" aria-label="Falar no WhatsApp"><svg class="i"><use href="#wa"/></svg></a>
+</div>
+
+<script>
+  const q = new URLSearchParams(location.search), root = document.documentElement, body = document.body;
+  const setTheme = t => root.dataset.theme = t;
+  setTheme(q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  if (q.get('precos')) body.dataset.precos = q.get('precos');
+  if (q.get('page')) body.dataset.page = q.get('page');
+  if (q.has('menu')) body.classList.add('menu-open');
+  if (q.has('shot')) root.dataset.shot = '1';
+  const flip = (el, key, a, b) => el.dataset[key] = el.dataset[key] === a ? b : a;
+  const on = (id, fn) => document.getElementById(id).addEventListener('click', e => { e.preventDefault(); fn(); });
+  const theme = () => flip(root, 'theme', 'dark', 'light');
+  const page = () => { flip(body, 'page', 'home', 'privacidade'); scrollTo(0, 0); };
+  on('theme', theme); on('m-theme', theme);
+  on('menu-btn', () => body.classList.toggle('menu-open'));
+  on('m-precos', () => { flip(body, 'precos', 'comodos', 'atuais'); body.dataset.page = 'home'; document.getElementById('servicos').scrollIntoView(); });
+  on('m-page', page); on('priv', page); on('back-link', page);
+  document.querySelectorAll('a.brand, a[href="#servicos"], a[href="#como-funciona"], a[href="#contato"]').forEach(a => a.addEventListener('click', () => body.dataset.page = 'home'));
+  document.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => body.classList.remove('menu-open')));
+</script>
+</body>
+</html>

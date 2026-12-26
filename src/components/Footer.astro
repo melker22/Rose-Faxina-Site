@@ -1,0 +1,23 @@
+---
+import { contact, whatsappLink } from '../lib/contact';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+---
+
+<footer>
+  <div class="wrap">
+    <Brand />
+    <nav aria-label="Rodapé">
+      <a href="/#servicos">Serviços</a>
+      <a href="/#como-funciona">Como funciona</a>
+      <a href="/#contato">Contato</a>
+      <a href="/privacidade/">Privacidade</a>
+      <span>© {new Date().getFullYear()} Rose Faxina</span>
+    </nav>
+    <div class="social">
+      <a class="iconbtn" href={contact.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="insta" /></a>
+      <a class="iconbtn" href={contact.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="face" /></a>
+      <a class="iconbtn" href={whatsappLink()} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="wa" /></a>
+    </div>
+  </div>
+</footer>

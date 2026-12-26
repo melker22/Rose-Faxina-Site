@@ -1,0 +1,149 @@
+---
+import rositaHappy from '../assets/rosita_waiting.webp';
+import rosita from '../assets/rosita_home.webp';
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { contact, whatsappLink } from '../lib/contact';
+import type { IconName } from '../lib/icons';
+import { cleaningTypes, extras } from '../lib/services';
+
+const reasons: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'check', title: 'Profissionais verificados', text: 'Processo seletivo e checagem de antecedentes.' },
+  { icon: 'clock', title: 'Agendamento rápido', text: 'Uma conversa no WhatsApp e o horário fica marcado.' },
+  { icon: 'shield', title: 'Garantia de qualidade', text: 'Não ficou bom? Reagendamos sem custo adicional.' },
+  { icon: 'card', title: 'Pagamento seguro', text: 'Cartão de crédito, Pix ou dinheiro.' },
+];
+const steps = [
+  { title: 'Escolha o serviço', text: 'Tipo de faxina, dia e horário, direto no WhatsApp.' },
+  { title: 'Receba a profissional', text: 'Encontramos quem está disponível na sua região.' },
+  { title: 'Aproveite a casa', text: 'Relaxe enquanto cuidamos da limpeza.' },
+];
+---
+
+<Base
+  title="Rose Faxina: faxina e limpeza em Mineiros (GO)"
+  description="Faxina leve, padrão, pesada, profunda e pós-obra em Mineiros (GO). Profissionais verificados. Peça seu orçamento e agende pelo WhatsApp."
+>
+  <section class="hero" id="home">
+    <i class="blob a"></i><i class="blob b"></i>
+    <div class="wrap">
+      <div class="art">
+        <div class="halo"></div>
+        <i class="ring"></i><i class="ring"></i>
+        <img
+          src={rosita.src}
+          width={rosita.width}
+          height={rosita.height}
+          fetchpriority="high"
+          alt="Rosita, mascote da Rose Faxina, acenando com uma vassoura"
+        />
+        <span class="say">Oi, eu sou a Rosita!</span>
+      </div>
+      <div class="copy">
+        <span class="eyebrow">Faxina em Mineiros · GO</span>
+        <h1>Sua casa <em>brilhando</em> em poucos cliques</h1>
+        <p class="lead">Escolha o tipo de faxina, conte como é a sua casa e combine tudo com a Rose pelo WhatsApp.</p>
+        <div class="actions">
+          <a class="btn primary" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="wa" />Agendar agora</a>
+          <a class="btn ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><Icon name="shield" />Profissionais verificados</span>
+          <span class="chip"><Icon name="clock" />Seg a sáb, 7h às 20h</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="recursos">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Tranquilidade</span><h2>Por que escolher a Rose?</h2></div>
+      <div class="grid">
+        {
+          reasons.map((r) => (
+            <article class="card">
+              <span class="ico"><Icon name={r.icon} /></span>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <i class="blob c"></i>
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">3 passos</span><h2>Como funciona</h2></div>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Serviços</span>
+        <h2>Que faxina sua casa precisa?</h2>
+        <p>O preço depende dos cômodos e do estado da casa. Peça o orçamento do seu jeito.</p>
+      </div>
+      <div class="grid services-grid">
+        {
+          cleaningTypes.map((t) => (
+            <a
+              class="card svc"
+              href={whatsappLink(`Olá! Quero um orçamento de faxina ${t.name.toLowerCase()}.`)}
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ico"><Icon name={t.icon} /></span>
+              <h3>{t.name}</h3>
+              <p>{t.hint}</p>
+              <span class="go"><span>Pedir orçamento</span><Icon name="arrow" /></span>
+            </a>
+          ))
+        }
+        <div class="card help">
+          <h3>Não sabe qual escolher?</h3>
+          <p class="note">Conte como está a casa que a gente indica.</p>
+          <a
+            class="btn ghost small"
+            href={whatsappLink('Olá! Preciso de ajuda para escolher o tipo de faxina.')}
+            target="_blank"
+            rel="noopener"><Icon name="wa" />Perguntar</a
+          >
+        </div>
+      </div>
+      <div class="extras">
+        <h3>Extras</h3>
+        <div class="chips">{extras.map((e) => <span class="chip">{e}</span>)}</div>
+        <p class="note">
+          Tem pets ou sujeira extrema? Avise no pedido, isso muda o valor. Armários, geladeira e outros serviços fora do
+          padrão são combinados à parte.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="talk">
+          <h2>Vamos conversar?</h2>
+          <p>Dúvidas, sugestões ou parcerias: chama a gente.</p>
+          <a class="btn" href={whatsappLink('Olá! Vim pelo site da Rose Faxina.')} target="_blank" rel="noopener">
+            <Icon name="wa" />{contact.phoneLabel}
+          </a>
+        </div>
+        <ul class="info">
+          <li><Icon name="mail" /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><Icon name="clock" />{contact.hours}</li>
+          <li><Icon name="pin" />{contact.city}</li>
+        </ul>
+        <img src={rositaHappy.src} width={rositaHappy.width} height={rositaHappy.height} loading="lazy" alt="" />
+      </div>
+    </div>
+  </section>
+</Base>

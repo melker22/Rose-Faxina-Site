@@ -1,0 +1,41 @@
+---
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { contact } from '../lib/contact';
+---
+
+<Base title="Privacidade | Rose Faxina" description="Como o site da Rose Faxina trata seus dados, conforme a LGPD.">
+  <section>
+    <div class="wrap legal">
+      <a class="back" href="/"><Icon name="back" />Voltar ao início</a>
+      <div class="head">
+        <span class="eyebrow">LGPD</span>
+        <h1>Privacidade</h1>
+        <p>O site não tem formulário nem cadastro. O contato é feito pelo WhatsApp.</p>
+      </div>
+      <article class="card">
+        <h2>O que o site coleta</h2>
+        <p>
+          Nada é preenchido aqui. Ao tocar num botão de WhatsApp, você fala direto com a gente, e a conversa segue também
+          as regras do WhatsApp.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Registros do servidor</h2>
+        <p>A hospedagem registra endereço IP, data e página acessada, para segurança e funcionamento.</p>
+      </article>
+      <article class="card">
+        <h2>Tema claro ou escuro</h2>
+        <p>Sua escolha fica salva apenas no seu navegador.</p>
+      </article>
+      <article class="card">
+        <h2>Seus direitos</h2>
+        <p>Você pode pedir acesso, correção, exclusão e portabilidade dos seus dados, ou retirar um consentimento.</p>
+      </article>
+      <article class="card">
+        <h2>Fale com a gente</h2>
+        <p>Rose Faxina, {contact.city}: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+      </article>
+    </div>
+  </section>
+</Base>

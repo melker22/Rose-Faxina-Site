@@ -1,45 +1,85 @@
-# Publica index.html e favicon.png na HostGator (public_html) via FTP a cada push na main.
+# Builds the site on every pull request and publishes dist/ to HostGator
+# (public_html) over FTPS on every push to main.
 #
-# Configure no GitHub (Settings → Secrets and variables → Actions):
-#   FTP_SERVER   = ftp.rosefaxina.com
+# GitHub secrets (Settings → Secrets and variables → Actions):
 #   FTP_USERNAME = deploy@rosefaxina.com
-#   FTP_PASSWORD = senha da conta FTP (nunca commitar)
+#   FTP_PASSWORD = password of that FTP account (never commit it)
 
-name: Deploy to HostGator (FTP)
+name: Build and deploy
 
 on:
   push:
     branches: [main]
-    paths:
-      - index.html
-      - favicon.png
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  # Real host name of the HostGator server: the TLS certificate covers
+  # *.hostgator.com.br, not ftp.rosefaxina.com.
+  FTP_HOST: br1070.hostgator.com.br
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Deploy site files via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+      - uses: actions/checkout@v6
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: scripts/check-remote-htaccess.test.sh
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          include-hidden-files: true # .htaccess
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-hostgator
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Check the server .htaccess
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: scripts/check-remote-htaccess.sh
+
+      - name: Deploy dist/ over FTPS
+        # Pinned to the commit of v4.4.0: this action receives the FTP password.
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
+        with:
+          server: ${{ env.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
-          protocol: ftp
-          local-dir: ./
-          # Conta deploy@rosefaxina.com já aponta para public_html
+          protocol: ftps
+          security: strict
+          local-dir: ./dist/
+          # The deploy@rosefaxina.com account already starts in public_html.
           server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git/**
-            **/.github/**
-            **/.cursor/**
-            **/.vscode/**
-            README.md
-            COMO-TESTAR-FORMULARIO.md
-            DEPLOY-AUTOMATICO.md
-            .nojekyll
