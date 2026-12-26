@@ -1,25 +1,33 @@
 // Extra motion only. Without this script the page is complete and still.
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 // Rosita waves once the page is ready. The still picture is the first frame of
 // the loop, and it stays if the browser cannot decode the animation.
 const mascot = document.querySelector<HTMLImageElement>('img[data-wave]');
-if (mascot && !calm && !saveData) {
+if (mascot && !saveData) {
+  const still = mascot.src;
   const wave = () => {
+    if (calm.matches) {
+      mascot.src = still;
+      return;
+    }
     const next = new Image();
     next.src = mascot.dataset.wave!;
     next.decode().then(
-      () => (mascot.src = next.src),
+      () => {
+        if (!calm.matches) mascot.src = next.src;
+      },
       () => {},
     );
   };
   if (document.readyState === 'complete') wave();
   else addEventListener('load', wave, { once: true });
+  calm.addEventListener('change', wave);
 }
 
 // Blocks below the fold rise when they come into view.
-if (!calm && 'IntersectionObserver' in window) {
+if (!calm.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries
