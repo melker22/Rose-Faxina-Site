@@ -21,9 +21,12 @@ if (mascot && !saveData) {
       () => {},
     );
   };
-  if (document.readyState === 'complete') wave();
-  else addEventListener('load', wave, { once: true });
-  calm.addEventListener('change', wave);
+  const start = () => {
+    wave();
+    calm.addEventListener('change', wave);
+  };
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start, { once: true });
 }
 
 // Blocks below the fold rise when they come into view.
