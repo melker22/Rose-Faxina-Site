@@ -2,6 +2,22 @@
 
 Entrada mais nova no topo.
 
+## 2026-12-26 — Ondas 0 e 1 publicadas em rosefaxina.com
+
+**`main`:** `f194e11` (PR #1, autorizado pelo usuário). **Branch atual:** `feat/onda2-orcamento`, só com esta nota.
+
+- O login FTPS da conta `deploy` em `br1070.hostgator.com.br` funciona; a trava do `.htaccess` passou e o site subiu.
+- Conferido no ar: os 18 arquivos públicos iguais ao build da `main`; `http://` e `www` redirecionam; `/.ftp-deploy-sync-state.json` e `/.htaccess` 403; página inexistente 404; CSP e HSTS (30 dias) presentes; início e privacidade em claro e escuro, 390 e 1366 px, sem erro de console.
+- Última revisão do CodeRabbit, corrigida antes de publicar: o teste da trava saía com sucesso mesmo com casos falhando; o tema salvo em outra aba era ignorado.
+- Não testado: celular de verdade e Safari.
+
+**Decisão do usuário:** a calculadora mostra o preço do app (R$ 172,50 no caso de referência, já com a taxa de 15%).
+
+### Próximo
+Onda 2: calculadora com `POST /pricing/quote`. A CSP precisa liberar `connect-src https://api.rosefaxina.com`, e o CORS da API precisa aceitar `https://rosefaxina.com` (conferir antes).
+
+Notion: skipped (MCP sem autenticação).
+
 ## 2026-12-25 (2) — Onda 1 implementada (não publicada) + servidor conferido
 
 **Branch:** `feat/onda1-design`, em cima de `feat/onda0-base` (locais, sem push). O usuário decidiu não publicar ainda.
