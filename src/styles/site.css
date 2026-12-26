@@ -17,6 +17,7 @@
   --blob:rgba(255,193,221,.50);
   --header:rgba(255,247,251,.90);
   --ring:rgba(201,62,118,.28);
+  --spring:cubic-bezier(.34,1.56,.64,1);
   --halo:radial-gradient(circle,#fff 0 55%,rgba(255,255,255,0) 72%);
   --mascot-filter:drop-shadow(0 18px 22px rgba(201,62,118,.22));
   color-scheme:light;
@@ -40,7 +41,8 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+/* no blue tap box on Android: buttons and links have their own pressed state */
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
 body{font:400 16px/1.6 Figtree,system-ui,sans-serif;color:var(--body);background:var(--bg-solid);-webkit-font-smoothing:antialiased}
 /* clip, not hidden: hidden would stop the sticky header from sticking */
 .app{background:var(--bg);position:relative;overflow:clip;min-height:100vh;display:flex;flex-direction:column}
@@ -69,16 +71,21 @@ header{position:sticky;top:0;z-index:30;background:var(--header);border-bottom:1
 nav.top{display:none;gap:28px;margin-right:12px}
 nav.top a{text-decoration:none;font-weight:600;font-size:14.5px}
 .iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--primary);display:grid;place-items:center;cursor:pointer}
-.sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
+.iconbtn svg{grid-area:1/1;transition:transform .4s var(--spring),opacity .2s}
+.moon,[data-theme=dark] .sun,.open,[aria-expanded=true] .shut{opacity:1;transform:none}
+.sun,[data-theme=dark] .moon,.shut,[aria-expanded=true] .open{opacity:0;transform:rotate(-90deg) scale(.4)}
 .btn.header-cta{display:none}
-.sheet{position:absolute;inset:100% 0 auto;padding:6px 20px 20px;background:var(--bg-solid);border-bottom:1px solid var(--border);box-shadow:0 24px 40px rgba(38,18,28,.18)}
-.sheet[hidden]{display:none}
-.sheet a{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--border);text-decoration:none;font:600 17px Outfit,sans-serif;color:var(--ink)}
+.sheet{position:absolute;inset:100% 0 auto;padding:6px 20px 20px;background:var(--bg-solid);border-bottom:1px solid var(--border);box-shadow:0 24px 40px rgba(38,18,28,.18);clip-path:inset(0 0 -70px);transition:clip-path .3s ease,opacity .2s,display .3s allow-discrete}
+.sheet[hidden]{display:none;pointer-events:none;opacity:0;clip-path:inset(0 0 100%)}
+@starting-style{.sheet:not([hidden]){opacity:0;clip-path:inset(0 0 100%)}}
+.sheet a{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--border);text-decoration:none;font:600 17px Outfit,sans-serif;color:var(--ink);animation:rise .35s backwards}
+.sheet a:nth-child(2){animation-delay:.05s}.sheet a:nth-child(3){animation-delay:.1s}
 .sheet .btn{margin-top:16px;justify-content:center;border:0;color:var(--cta-ink)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:20px;border:1px solid transparent;font:600 16px Outfit,sans-serif;text-decoration:none;cursor:pointer}
 .btn.primary,.sheet a.btn{background:var(--cta);background-size:200% 100%;color:var(--cta-ink);box-shadow:var(--cta-shadow);animation:grad 6s linear infinite alternate}
+.sheet a.btn{animation:rise .35s .15s backwards,grad 6s linear infinite alternate}
 .btn.ghost{background:var(--surface);border-color:var(--border);color:var(--primary)}
 .btn.small{min-height:44px;padding:0 18px;border-radius:15px;font-size:14.5px}
 
@@ -90,7 +97,7 @@ nav.top a{text-decoration:none;font-weight:600;font-size:14.5px}
 .ring{position:absolute;width:230px;height:230px;border-radius:50%;border:2px solid var(--ring);animation:pulse 3.2s ease-out infinite}
 .ring+.ring{animation-delay:1.6s}
 .art img{position:relative;width:min(290px,76%);filter:var(--mascot-filter);animation:float 4.2s ease-in-out infinite}
-.say{position:absolute;right:0;top:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--card-shadow);padding:9px 14px;border-radius:18px 18px 18px 5px;font-weight:600;font-size:13.5px;color:var(--ink);animation:pop .6s .2s both}
+.say{position:absolute;right:0;top:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--card-shadow);padding:9px 14px;border-radius:18px 18px 18px 5px;font-weight:600;font-size:13.5px;color:var(--ink);animation:pop .6s .7s both}
 .copy{display:grid;gap:18px;text-align:center;justify-items:center}
 .copy h1 em{font-style:normal;color:var(--accent)}
 .copy .lead{font-size:17px;max-width:46ch}
@@ -151,9 +158,30 @@ footer a{text-decoration:none;font-weight:600}
 .legal .card{margin-top:14px;display:grid;gap:8px}
 .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--primary);margin-bottom:22px}
 
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
-.btn,.iconbtn,.svc,.fab{transition:transform .15s ease}
-.btn:active,.iconbtn:active,.fab:active,.svc:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:where(a:focus-visible){border-radius:10px}
+/* pressed: sinks at once, springs back */
+.btn,.iconbtn,.fab{user-select:none;-webkit-user-select:none}
+.btn,.iconbtn,.svc,.fab{transition:transform .35s var(--spring)}
+.go svg,.sheet a svg{transition:transform .25s ease}
+nav a,.brand,.back,.info a{transition:opacity .2s}
+@media(hover:hover){.svc:hover,.btn:hover{transform:translateY(-2px)}.svc:hover .go svg,.sheet a:hover svg{transform:translateX(4px)}}
+.btn:active,.svc:active{transform:scale(.97);transition-duration:.08s}
+.iconbtn:active,.fab:active{transform:scale(.9);transition-duration:.08s}
+.svc:active .go svg,.sheet a:active svg{transform:translateX(6px)}
+nav a:not(.btn):active,.brand:active,.back:active,.info a:active{opacity:.55;transition-duration:.05s}
+/* entrances (names and values from the app's v6 motion table) */
+.rise-wait{opacity:0}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.3,1) var(--delay,0s) backwards}
+.steps li.rise::before{animation:pop .5s calc(var(--delay,0s) + .15s) backwards}
+.steps li.rise::after{animation:draw .6s calc(var(--delay,0s) + .35s) backwards}
+.copy>*{animation:rise .6s cubic-bezier(.2,.7,.3,1) backwards}
+.copy>:nth-child(2){animation-delay:.08s}.copy>:nth-child(3){animation-delay:.16s}.copy>:nth-child(4){animation-delay:.24s}.copy>:nth-child(5){animation-delay:.32s}
+.fab{animation:pop .5s .9s backwards}
+.cta-band img{animation:wiggle 3.6s ease-in-out infinite alternate}
+.lost img{animation:float 4.2s ease-in-out infinite}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:spread .5s cubic-bezier(.4,0,.2,1)}
 .skip{position:absolute;left:12px;top:-60px;z-index:40;background:var(--bg-solid);color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:600}
 .skip:focus{top:12px}
 .blob.a{width:260px;height:260px;left:-110px;top:40px}
@@ -164,7 +192,6 @@ footer a{text-decoration:none;font-weight:600}
 .info a{text-decoration:none}
 .lost{text-align:center;justify-items:center;display:grid;gap:18px}
 .lost img{width:200px;height:auto;filter:var(--mascot-filter)}
-@media(hover:hover){.svc:hover,.btn:hover{transform:translateY(-2px)}}
 
 @media(max-width:359px){.wrap{width:calc(100% - 28px)}.bar{gap:8px}.brand small{display:none}}
 @media(min-width:620px){
@@ -206,5 +233,10 @@ footer a{text-decoration:none;font-weight:600}
 @keyframes pulse{from{transform:scale(.62);opacity:.9}to{transform:scale(1.7);opacity:0}}
 @keyframes blob{to{transform:translate(14px,-18px) scale(1.09)}}
 @keyframes grad{to{background-position:100% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes draw{from{clip-path:inset(0 100% 100% 0)}}
+@keyframes spread{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.86)}}
-@media(prefers-reduced-motion:reduce){.ring+.ring{transform:scale(1.35);opacity:.4}*{animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.ring+.ring{transform:scale(1.35);opacity:.4}*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.rise-wait{opacity:1}}

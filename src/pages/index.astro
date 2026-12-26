@@ -1,6 +1,7 @@
 ---
 import rositaHappy from '../assets/rosita_waiting.webp';
-import rosita from '../assets/rosita_home.webp';
+import rositaWave from '../assets/rosita_hello.avif';
+import rosita from '../assets/rosita_hello_still.webp';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import { contact, whatsappLink } from '../lib/contact';
@@ -35,6 +36,7 @@ const steps = [
           width={rosita.width}
           height={rosita.height}
           fetchpriority="high"
+          data-wave={rositaWave.src}
           alt="Rosita, mascote da Rose Faxina, acenando com uma vassoura"
         />
         <span class="say">Oi, eu sou a Rosita!</span>
