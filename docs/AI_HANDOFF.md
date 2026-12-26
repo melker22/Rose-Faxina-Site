@@ -2,9 +2,9 @@
 
 Entrada mais nova no topo.
 
-## 2026-12-26 (2) — Animações e toque no celular (não publicado)
+## 2026-12-26 (2) — Animações e toque no celular (publicado)
 
-**Branch:** `feat/onda1-animacoes`, pedido do usuário depois de ver o site no Android.
+**`main`:** `c170fe0` (PR #2, autorizado pelo usuário), pedido dele depois de ver o site no Android. Conferido no ar: arquivos iguais ao build, animações e temas sem erro. **Branch atual:** `feat/onda2-orcamento`. Falta o usuário confirmar no Android.
 
 - Caixa azul ao tocar: era o `-webkit-tap-highlight-color` padrão do navegador. Desligado; botões, cards e links têm estado pressionado próprio.
 - Rosita acenando: a mesma animação do app (`shared/.../files/rosita_hello.webp`, 7,6 MB), quadros 45–118 (o trecho que fecha o ciclo sem salto), 24 qps, AVIF de 462 KB. Carrega depois da página; a imagem parada é o primeiro quadro e fica se o navegador não abrir AVIF, com movimento reduzido ou economia de dados.
