@@ -2,6 +2,19 @@
 
 Entrada mais nova no topo.
 
+## 2026-12-26 (2) — Animações e toque no celular (não publicado)
+
+**Branch:** `feat/onda1-animacoes`, pedido do usuário depois de ver o site no Android.
+
+- Caixa azul ao tocar: era o `-webkit-tap-highlight-color` padrão do navegador. Desligado; botões, cards e links têm estado pressionado próprio.
+- Rosita acenando: a mesma animação do app (`shared/.../files/rosita_hello.webp`, 7,6 MB), quadros 45–118 (o trecho que fecha o ciclo sem salto), 24 qps, AVIF de 462 KB. Carrega depois da página; a imagem parada é o primeiro quadro e fica se o navegador não abrir AVIF, com movimento reduzido ou economia de dados.
+- Refazer o AVIF: extrair os quadros com `magick -coalesce` e `avifenc -s 5 --fps 24 -q 50 --qalpha 60 -y 420`.
+- Movimentos do app v6 (`rise`, `pop`, `wiggle`): blocos sobem ao entrar na tela, menu desliza e vira X, tema abre em círculo a partir do botão. `src/scripts/motion.ts` e `site.css`. Tudo desligado com "reduzir movimento"; sem JavaScript nada some.
+- `.htaccess`: tipo `image/avif`.
+- Verificado em Chrome headless (toque emulado, claro/escuro, 320–1366): sem erro de console, axe limpo. Não testado em aparelho de verdade nem no Safari.
+
+Notion: skipped (MCP sem autenticação).
+
 ## 2026-12-26 — Ondas 0 e 1 publicadas em rosefaxina.com
 
 **`main`:** `f194e11` (PR #1, autorizado pelo usuário). **Branch atual:** `feat/onda2-orcamento`, só com esta nota.

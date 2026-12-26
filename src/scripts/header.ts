@@ -3,6 +3,7 @@ const themeButton = document.querySelector<HTMLButtonElement>('#theme')!;
 const menuButton = document.querySelector<HTMLButtonElement>('#menu')!;
 const sheet = document.querySelector<HTMLElement>('#sheet')!;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 function savedTheme(): string | null {
   try {
@@ -20,13 +21,23 @@ function applyTheme(dark: boolean): void {
     ?.setAttribute('content', dark ? '#4B102F' : '#FFF7FB');
 }
 
-applyTheme(root.dataset.theme === 'dark');
+let dark = root.dataset.theme === 'dark';
+applyTheme(dark);
 let chosen = savedTheme() !== null;
 
 themeButton.addEventListener('click', () => {
-  const dark = root.dataset.theme !== 'dark';
-  applyTheme(dark);
+  dark = !dark;
   chosen = true;
+  if (calm.matches || !document.startViewTransition) {
+    applyTheme(dark);
+  } else {
+    // The new theme opens as a circle from the button.
+    const box = themeButton.getBoundingClientRect();
+    root.style.setProperty('--x', `${box.left + box.width / 2}px`);
+    root.style.setProperty('--y', `${box.top + box.height / 2}px`);
+    const spread = document.startViewTransition(() => applyTheme(dark));
+    spread.ready.catch(() => {}); // a second tap cuts the first one short
+  }
   try {
     localStorage.setItem('theme', dark ? 'dark' : 'light');
   } catch {
@@ -38,7 +49,8 @@ themeButton.addEventListener('click', () => {
 systemDark.addEventListener('change', (e) => {
   if (chosen) return;
   const saved = savedTheme();
-  applyTheme(saved ? saved === 'dark' : e.matches);
+  dark = saved ? saved === 'dark' : e.matches;
+  applyTheme(dark);
 });
 
 function setMenu(open: boolean): void {
